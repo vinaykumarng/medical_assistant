@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from middlewares.exception_handlers import catch_exception_middleware
+from routes.upload_pdfs import router as upload_router
+from routes.ask_question import router as ask_router
+
 
 app = FastAPI(title="Medical Assistant",description="API for Medical Assistant")
 
@@ -18,4 +21,7 @@ app.middleware("http")(catch_exception_middleware)
 #routes
 
 #1. upload pdfs.
+app.include_router(upload_router)
+
 #2. ask quire
+app.include_router(ask_router)

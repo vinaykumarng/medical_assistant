@@ -13,7 +13,7 @@ load_dotenv()
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
 PINECONE_ENV = "us-east-1"
-PINECONE_INDEX_NAME="medical_index"
+PINECONE_INDEX_NAME="medicalindex"
 
 os.environ["GOOGLE_API_KEY"] = GOOGLE_API_KEY
 
@@ -30,8 +30,8 @@ existing_indexed = [i["name"] for i in pc.list_indexes()]
 if PINECONE_INDEX_NAME not in existing_indexed:
     pc.create_index(
         name=PINECONE_INDEX_NAME,
-        dimension=768,
-        metric="dotproduct",
+        dimension=3072,
+        metric="cosine",
         spec=spec
     )
     while not pc.describe_index(name=PINECONE_INDEX_NAME).status["ready"]:
@@ -43,7 +43,7 @@ index = pc.Index(name=PINECONE_INDEX_NAME)
 #load split and embedded the docs
 
 def load_vectorstore(uploaded_files):
-    embed_model = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
+    embed_model = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
     file_paths = []
 
     for file in uploaded_files:

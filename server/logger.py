@@ -16,6 +16,3 @@ def setup_logger(name="medical_assistant"):
     return logger
 
 logger = setup_logger()
-
-logger.info("Rag process started")
-logger.debug("Failed to load")
